@@ -21,13 +21,18 @@
   .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
   .status-ok { background:#e7f6ec; border:1px solid #2e8b57; color:#1b5e38; padding:12px 14px; border-radius:8px; margin:12px 0; font-weight:500; }
   .status-warn { background:#fff6e5; border:1px solid #d48806; color:#7c4d00; padding:12px 14px; border-radius:8px; margin:12px 0; }
-  .scorecard { background:#fff; border:1px solid #d8dce3; border-radius:10px; padding:16px 18px; margin:16px 0; }
-  .scorecard h2 { font-size:17px; margin:0 0 8px; color:#1d1d1f; }
-  .sc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:12px 0; }
-  .sc-tile { background:#f7f8fa; border:1px solid #e4e7ee; border-radius:8px; padding:10px 12px; }
-  .sc-val { font-size:22px; font-weight:700; color:#2b59c3; line-height:1.2; }
-  .sc-lbl { font-size:12.5px; color:#55555a; margin-top:4px; }
-  .sc-note { font-size:13.5px; color:#333; background:#eef4fc; border-left:3px solid #2b59c3; padding:10px 12px; border-radius:5px; margin:10px 0 6px; }
+  .scorecard { background:#fff; border:1px solid #d8dce3; border-radius:10px; padding:18px 20px; margin:16px 0; }
+  .scorecard h2 { font-size:18px; margin:0 0 8px; color:#1d1d1f; }
+  .scorecard h3 { font-size:14.5px; margin:16px 0 8px; color:#1d1d1f; text-transform:uppercase; letter-spacing:0.03em; }
+  .sc-bars { display:flex; flex-direction:column; gap:8px; margin:10px 0 14px; }
+  .sc-row { display:grid; grid-template-columns:195px 1fr 56px; gap:10px; align-items:center; font-size:13.5px; }
+  .sc-track { background:#eceff4; border-radius:99px; height:12px; overflow:hidden; }
+  .sc-fill { background:#2b59c3; height:100%; border-radius:99px; min-width:3px; }
+  .sc-fill.ctrl { background:#6c7a89; }
+  .sc-num { font-weight:700; text-align:right; color:#1d1d1f; }
+  .sc-box { font-size:14px; color:#222; background:#f7f8fa; border:1px solid #e4e7ee; padding:11px 14px; border-radius:8px; margin:10px 0; }
+  .sc-note { font-size:14px; color:#1d2b40; background:#eef4fc; border-left:3px solid #2b59c3; padding:11px 14px; border-radius:6px; margin:12px 0 8px; }
+  @media (max-width:600px){ .sc-row { grid-template-columns:135px 1fr 48px; font-size:12.5px; } }
   kbd { background:#fff; border:1px solid #999; border-radius:4px; padding:0 5px; font-size:13px; }
   @media (max-width:760px){ .panel{ margin:16px; padding:16px; } }
 </style>
@@ -222,34 +227,63 @@
     const main = data.trials.filter(t => !t.practice && t.level !== 'catch' && t.pse > 0);
     if (!main.length) return;
     const gmean = arr => Math.exp(arr.reduce((a, b) => a + Math.log(b), 0) / arr.length);
-    const fmtPct = r => { const p = Math.round((r - 1) * 100); return (p >= 0 ? '+' : '') + p + '%'; };
+    const pctNum = r => Math.round((r - 1) * 100);
+    const fmtPct = r => { const p = pctNum(r); return (p >= 0 ? '+' : '') + p + '%'; };
     const byLvl = lvl => main.filter(t => t.level === lvl).map(t => t.pse);
     const byCond = c => main.filter(t => t.cond === c).map(t => t.pse);
 
-    const tiles = [];
-    const ph = byLvl('photo');
-    if (ph.length) tiles.push(['Real Photos (Hallway & Road)', fmtPct(gmean(ph)), 'How much bigger the upper object looked']);
-    const po = byLvl('ponzo');
-    if (po.length) tiles.push(['Classic Ponzo Lines', fmtPct(gmean(po)), 'Illusion strength from 2 simple lines']);
-    const pSph = byCond('photo|sphere'), pSh = byCond('photo|sphere_shadow');
-    if (pSph.length && pSh.length) tiles.push(['Contact-Shadow Boost', fmtPct(gmean(pSph)) + ' &rarr; ' + fmtPct(gmean(pSh)), 'Floating ball vs. adding a tiny shadow']);
     const ctrl = byLvl('blank').concat(byLvl('scrambled'));
-    if (ctrl.length) {
-      const errPct = Math.round(Math.abs(gmean(ctrl) - 1) * 100);
-      tiles.push(['No-Illusion Controls', '&plusmn;' + errPct + '%', 'Accuracy on blank &amp; scrambled scenes']);
+    const po = byLvl('ponzo'), wi = byLvl('wire'), tx = byLvl('textured'), ph = byLvl('photo');
+    const pSph = byCond('photo|sphere'), pSh = byCond('photo|sphere_shadow');
+
+    const rows = [];
+    if (ctrl.length) rows.push(['Grey & scrambled (no depth)', pctNum(gmean(ctrl)), true]);
+    if (po.length) rows.push(['Simple converging lines', pctNum(gmean(po)), false]);
+    if (wi.length) rows.push(['3D wireframe drawings', pctNum(gmean(wi)), false]);
+    if (tx.length) rows.push(['3D textured rooms & roads', pctNum(gmean(tx)), false]);
+    if (ph.length) rows.push(['Real photos (hallway & road)', pctNum(gmean(ph)), false]);
+
+    const maxAbs = Math.max(40, ...rows.map(r => Math.abs(r[1])));
+    const barsHtml = rows.map(([lbl, p, isCtrl]) => {
+      const w = Math.max(2, Math.min(100, Math.round(Math.abs(p) / maxAbs * 100)));
+      const sign = (p >= 0 ? '+' : '') + p + '%';
+      return '<div class="sc-row"><div>' + lbl + '</div>' +
+             '<div class="sc-track"><div class="sc-fill' + (isCtrl ? ' ctrl' : '') + '" style="width:' + w + '%"></div></div>' +
+             '<div class="sc-num">' + sign + '</div></div>';
+    }).join('');
+
+    let shadowHtml = '';
+    if (pSph.length && pSh.length) {
+      const a = pctNum(gmean(pSph)), b = pctNum(gmean(pSh));
+      const aTxt = (a >= 0 ? '+' : '') + a + '%', bTxt = (b >= 0 ? '+' : '') + b + '%';
+      const detail = (b > a + 3)
+        ? 'Adding just that tiny shadow made the upper ball look noticeably larger — because shadows visually anchor floating objects onto the floor!'
+        : 'In our study we test whether grounding a floating ball with a tiny contact shadow makes the illusion jump.';
+      shadowHtml = '<div class="sc-box"><b>The hidden shadow test:</b> In the real hallway &amp; road photos, the floating ball gave you a <b>' + aTxt +
+        '</b> illusion, while adding a tiny shadow underneath it gave <b>' + bTxt + '</b>. ' + detail + '</div>';
     }
+
+    const ctrlNote = ctrl.length
+      ? ' On the plain grey &amp; scrambled control images (no depth cues), you stayed within <b>' + Math.abs(pctNum(gmean(ctrl))) + '%</b> of exact true size.'
+      : '';
+
+    const youLines = po.length ? '<b>' + fmtPct(gmean(po)) + '</b>' : 'a modest illusion';
+    const youPhoto = ph.length ? '<b>' + fmtPct(gmean(ph)) + '</b>' : 'a clear illusion';
 
     const sc = $('scorecard');
     sc.innerHTML =
-      '<h2>Your Personal Illusion Scorecard</h2>' +
-      '<p style="margin:0 0 8px;font-size:14.5px"><b>Surprise:</b> On almost every picture, the upper and lower objects started out the <b>exact same size in pixels</b>! Your brain automatically scaled up the upper object because 3D depth cues made it look farther away.</p>' +
-      '<div class="sc-grid">' +
-        tiles.map(([lbl, val, sub]) =>
-          '<div class="sc-tile"><div class="sc-val">' + val + '</div><div class="sc-lbl"><b>' + lbl + '</b><br>' + sub + '</div></div>'
-        ).join('') +
-      '</div>' +
-      '<div class="sc-note"><b>How do you compare to AI?</b> Modern 3D depth AI models (like Depth Pro &amp; MoGe-2) overshoot the hallway/road photo illusion by <b>+130% to +250%</b> — far stronger than humans — yet miss the classic 2-line Ponzo illusion almost completely (<b>~0%</b>)!</div>' +
-      '<p class="muted" style="margin:8px 0 0">Please don&rsquo;t spoil the reveal for friends who haven&rsquo;t taken the study yet!</p>';
+      '<h2>What Was This Study Actually About?</h2>' +
+      '<p style="margin:0 0 10px;font-size:14.5px"><b>Surprise:</b> On almost every picture, the upper and lower objects started out the <b>exact same size in pixels</b>! ' +
+      'When a scene makes the upper object look farther away (like down a hallway or highway), your brain automatically makes it <i>look bigger</i> — a classic visual effect called <b>size constancy</b>. ' +
+      'The bars below show how much larger your brain made the upper object appear compared to its real pixel size.</p>' +
+      '<h3>Your Illusion Ladder</h3>' +
+      '<div class="sc-bars">' + barsHtml + '</div>' +
+      '<p class="muted" style="margin:0 0 10px">0% = matched exact pixel size. Higher % = stronger 3D size illusion.' + ctrlNote + '</p>' +
+      shadowHtml +
+      '<div class="sc-note"><b>Your Brain vs. 3D AI Models:</b> We ran the exact same 36 images through leading AI depth models (Apple Depth Pro, MoGe-2, ZoeDepth).<br>' +
+      '&bull; <b>Simple converging lines:</b> You saw ' + youLines + ' — AI models see almost <b>0%</b> (they miss the classic 2-line illusion!).<br>' +
+      '&bull; <b>Real hallway &amp; road photos:</b> You saw ' + youPhoto + ' — AI models wildly overshoot at <b>+130% to +250%</b>!</div>' +
+      '<p class="muted" style="margin:10px 0 0">Thank you for helping with our vision research project! Please don&rsquo;t spoil the secret for anyone else who hasn&rsquo;t tried it yet.</p>';
     sc.style.display = 'block';
   }
 
