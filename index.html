@@ -41,6 +41,8 @@
   <h1>Size matching (about 4 minutes)</h1>
   <p>You will see 36 short pictures that each contain two copies of an object, one higher and one lower in the picture.
      Your task is to change the size of the <b>lower</b> object until the two objects <b>look the same size to you</b>.</p>
+  <p>Use the <kbd>&uarr;</kbd> / <kbd>&darr;</kbd> arrow keys (or mouse wheel) to resize the lower object, then press <kbd>Enter</kbd> to continue.
+     If it already looks equal without changing, press <kbd>Enter</kbd> twice to confirm as-is.</p>
   <p class="muted">Use a laptop or desktop with a keyboard, in a quiet place. Sit at about arm's length (57 cm) from the screen
      and keep this distance during the session. Participation is voluntary and anonymous; you can stop at any time by closing the tab.</p>
   <div class="row"><label>Your initials or code: <input type="text" id="pid" placeholder="e.g. P01 or AB"></label></div>
@@ -64,7 +66,7 @@
   <ul>
     <li><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> (or the mouse wheel): make the lower object bigger / smaller.</li>
     <li>Hold <kbd>Shift</kbd> for fine steps.</li>
-    <li><kbd>Enter</kbd> or <kbd>Space</kbd>: confirm and go to the next picture.</li>
+    <li><kbd>Enter</kbd> or <kbd>Space</kbd>: confirm and go to the next picture (if the starting size already looks equal, press twice to confirm as-is).</li>
   </ul>
   <p class="muted">There are no right or wrong answers. Do not measure with your fingers or the mouse pointer; go with how the objects look.
      The first 2 pictures are practice.</p>
@@ -166,12 +168,16 @@
     if (!active) return;
     if (e.key === 'ArrowUp') { adjust(e.shiftKey ? FINE : COARSE); e.preventDefault(); }
     else if (e.key === 'ArrowDown') { adjust(1 / (e.shiftKey ? FINE : COARSE)); e.preventDefault(); }
-    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); confirmTrial(); }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) confirmTrial(); }
   });
   window.addEventListener('wheel', e => { if (!active) return; adjust(e.deltaY < 0 ? COARSE : 1 / COARSE); e.preventDefault(); }, { passive: false });
 
   function confirmTrial(){
-    if (nKeys === 0) { $('hud').textContent = 'Please adjust the lower object first (up/down keys), then press Enter.'; return; }
+    if (nKeys === 0 && !trials[ti]._warned) {
+      trials[ti]._warned = true;
+      $('hud').textContent = 'Looks equal already? Press Enter again to confirm as-is, or use up/down to adjust.';
+      return;
+    }
     active = false;
     const t = trials[ti];
     data.trials.push({ idx: ti, cond: t.cond, level: t.level, target: t.target, rep: t.rep, bg: t.bg, practice: !!t.practice,
