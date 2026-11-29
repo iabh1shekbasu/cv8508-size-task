@@ -21,6 +21,13 @@
   .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
   .status-ok { background:#e7f6ec; border:1px solid #2e8b57; color:#1b5e38; padding:12px 14px; border-radius:8px; margin:12px 0; font-weight:500; }
   .status-warn { background:#fff6e5; border:1px solid #d48806; color:#7c4d00; padding:12px 14px; border-radius:8px; margin:12px 0; }
+  .scorecard { background:#fff; border:1px solid #d8dce3; border-radius:10px; padding:16px 18px; margin:16px 0; }
+  .scorecard h2 { font-size:17px; margin:0 0 8px; color:#1d1d1f; }
+  .sc-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:12px 0; }
+  .sc-tile { background:#f7f8fa; border:1px solid #e4e7ee; border-radius:8px; padding:10px 12px; }
+  .sc-val { font-size:22px; font-weight:700; color:#2b59c3; line-height:1.2; }
+  .sc-lbl { font-size:12.5px; color:#55555a; margin-top:4px; }
+  .sc-note { font-size:13.5px; color:#333; background:#eef4fc; border-left:3px solid #2b59c3; padding:10px 12px; border-radius:5px; margin:10px 0 6px; }
   kbd { background:#fff; border:1px solid #999; border-radius:4px; padding:0 5px; font-size:13px; }
   @media (max-width:760px){ .panel{ margin:16px; padding:16px; } }
 </style>
@@ -82,6 +89,7 @@
 <div class="panel" id="p_end" style="display:none">
   <h1>Done, thank you!</h1>
   <div id="submit_status" class="status-warn">Saving your responses...</div>
+  <div id="scorecard" class="scorecard" style="display:none"></div>
   <p class="muted" id="endinfo"></p>
   <button id="b_dl">Download backup copy (.json)</button>
 </div>
@@ -210,10 +218,46 @@
     }
   }
 
+  function renderScorecard(){
+    const main = data.trials.filter(t => !t.practice && t.level !== 'catch' && t.pse > 0);
+    if (!main.length) return;
+    const gmean = arr => Math.exp(arr.reduce((a, b) => a + Math.log(b), 0) / arr.length);
+    const fmtPct = r => { const p = Math.round((r - 1) * 100); return (p >= 0 ? '+' : '') + p + '%'; };
+    const byLvl = lvl => main.filter(t => t.level === lvl).map(t => t.pse);
+    const byCond = c => main.filter(t => t.cond === c).map(t => t.pse);
+
+    const tiles = [];
+    const ph = byLvl('photo');
+    if (ph.length) tiles.push(['Real Photos (Hallway & Road)', fmtPct(gmean(ph)), 'How much bigger the upper object looked']);
+    const po = byLvl('ponzo');
+    if (po.length) tiles.push(['Classic Ponzo Lines', fmtPct(gmean(po)), 'Illusion strength from 2 simple lines']);
+    const pSph = byCond('photo|sphere'), pSh = byCond('photo|sphere_shadow');
+    if (pSph.length && pSh.length) tiles.push(['Contact-Shadow Boost', fmtPct(gmean(pSph)) + ' &rarr; ' + fmtPct(gmean(pSh)), 'Floating ball vs. adding a tiny shadow']);
+    const ctrl = byLvl('blank').concat(byLvl('scrambled'));
+    if (ctrl.length) {
+      const errPct = Math.round(Math.abs(gmean(ctrl) - 1) * 100);
+      tiles.push(['No-Illusion Controls', '&plusmn;' + errPct + '%', 'Accuracy on blank &amp; scrambled scenes']);
+    }
+
+    const sc = $('scorecard');
+    sc.innerHTML =
+      '<h2>Your Personal Illusion Scorecard</h2>' +
+      '<p style="margin:0 0 8px;font-size:14.5px"><b>Surprise:</b> On almost every picture, the upper and lower objects started out the <b>exact same size in pixels</b>! Your brain automatically scaled up the upper object because 3D depth cues made it look farther away.</p>' +
+      '<div class="sc-grid">' +
+        tiles.map(([lbl, val, sub]) =>
+          '<div class="sc-tile"><div class="sc-val">' + val + '</div><div class="sc-lbl"><b>' + lbl + '</b><br>' + sub + '</div></div>'
+        ).join('') +
+      '</div>' +
+      '<div class="sc-note"><b>How do you compare to AI?</b> Modern 3D depth AI models (like Depth Pro &amp; MoGe-2) overshoot the hallway/road photo illusion by <b>+130% to +250%</b> — far stronger than humans — yet miss the classic 2-line Ponzo illusion almost completely (<b>~0%</b>)!</div>' +
+      '<p class="muted" style="margin:8px 0 0">Please don&rsquo;t spoil the reveal for friends who haven&rsquo;t taken the study yet!</p>';
+    sc.style.display = 'block';
+  }
+
   async function finish(){
     data.meta.finished = new Date().toISOString();
     $('stage').style.display = 'none'; show('p_end');
     $('endinfo').textContent = data.trials.length + ' responses recorded for ' + data.meta.participant + '.';
+    try { renderScorecard(); } catch (e) {}
     const box = $('submit_status');
     const ok = await submitToNetlify();
     if (ok) {
