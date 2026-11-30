@@ -1,569 +1,51 @@
 {
+ "version": "cycles-size-task-v3",
+ "canvas": 768,
+ "R_GT": 1.9016,
+ "z_near_m": 3.3872,
+ "z_far_m": 6.4409,
  "conditions": [
   {
-   "cond": "ponzo|sphere",
-   "level": "ponzo",
-   "target": "sphere",
-   "rep": 1,
-   "bg": "bg_ponzo_a.png",
-   "sprite": "sprite_sphere.png",
-   "anchor": [
-    32.0,
-    64
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "ponzo|sphere",
-   "level": "ponzo",
-   "target": "sphere",
-   "rep": 2,
-   "bg": "bg_ponzo_b.png",
-   "sprite": "sprite_sphere.png",
-   "anchor": [
-    32.0,
-    64
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "wire|sphere",
-   "level": "wire",
-   "target": "sphere",
-   "rep": 1,
-   "bg": "bg_L2_wire_floortiles.png",
-   "sprite": "sprite_sphere.png",
-   "anchor": [
-    32.0,
-    64
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "wire|sphere",
-   "level": "wire",
-   "target": "sphere",
-   "rep": 2,
-   "bg": "bg_L2_wire_boxtiles.png",
-   "sprite": "sprite_sphere.png",
-   "anchor": [
-    32.0,
-    64
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "textured|sphere",
-   "level": "textured",
-   "target": "sphere",
-   "rep": 1,
-   "bg": "bg_L3_corridor_fog0.0.jpg",
-   "sprite": "sprite_sphere.png",
-   "anchor": [
-    32.0,
-    64
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "textured|sphere",
-   "level": "textured",
-   "target": "sphere",
-   "rep": 2,
-   "bg": "bg_L3_road_fog0.0.jpg",
-   "sprite": "sprite_sphere.png",
-   "anchor": [
-    32.0,
-    64
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "photo|sphere",
-   "level": "photo",
-   "target": "sphere",
-   "rep": 1,
-   "bg": "bg_hallway_s1.jpg",
-   "sprite": "sprite_sphere.png",
-   "anchor": [
-    32.0,
-    64
-   ],
-   "far": [
-    387,
-    443
-   ],
-   "near": [
-    387,
-    668
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "photo|sphere",
-   "level": "photo",
-   "target": "sphere",
-   "rep": 2,
-   "bg": "bg_country_road_s0.jpg",
-   "sprite": "sprite_sphere.png",
-   "anchor": [
-    32.0,
-    64
-   ],
-   "far": [
-    382,
-    458
-   ],
-   "near": [
-    382,
-    683
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "ponzo|sphere_shadow",
-   "level": "ponzo",
-   "target": "sphere_shadow",
-   "rep": 1,
-   "bg": "bg_ponzo_a.png",
-   "sprite": "sprite_sphere_shadow.png",
-   "anchor": [
-    46.0,
-    64
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "ponzo|sphere_shadow",
-   "level": "ponzo",
-   "target": "sphere_shadow",
-   "rep": 2,
-   "bg": "bg_ponzo_b.png",
-   "sprite": "sprite_sphere_shadow.png",
-   "anchor": [
-    46.0,
-    64
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "wire|sphere_shadow",
-   "level": "wire",
-   "target": "sphere_shadow",
-   "rep": 1,
-   "bg": "bg_L2_wire_floortiles.png",
-   "sprite": "sprite_sphere_shadow.png",
-   "anchor": [
-    46.0,
-    64
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "wire|sphere_shadow",
-   "level": "wire",
-   "target": "sphere_shadow",
-   "rep": 2,
-   "bg": "bg_L2_wire_boxtiles.png",
-   "sprite": "sprite_sphere_shadow.png",
-   "anchor": [
-    46.0,
-    64
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "textured|sphere_shadow",
-   "level": "textured",
-   "target": "sphere_shadow",
-   "rep": 1,
-   "bg": "bg_L3_corridor_fog0.0.jpg",
-   "sprite": "sprite_sphere_shadow.png",
-   "anchor": [
-    46.0,
-    64
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "textured|sphere_shadow",
-   "level": "textured",
-   "target": "sphere_shadow",
-   "rep": 2,
-   "bg": "bg_L3_road_fog0.0.jpg",
-   "sprite": "sprite_sphere_shadow.png",
-   "anchor": [
-    46.0,
-    64
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "photo|sphere_shadow",
-   "level": "photo",
-   "target": "sphere_shadow",
-   "rep": 1,
-   "bg": "bg_hallway_s1.jpg",
-   "sprite": "sprite_sphere_shadow.png",
-   "anchor": [
-    46.0,
-    64
-   ],
-   "far": [
-    387,
-    443
-   ],
-   "near": [
-    387,
-    668
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "photo|sphere_shadow",
-   "level": "photo",
-   "target": "sphere_shadow",
-   "rep": 2,
-   "bg": "bg_country_road_s0.jpg",
-   "sprite": "sprite_sphere_shadow.png",
-   "anchor": [
-    46.0,
-    64
-   ],
-   "far": [
-    382,
-    458
-   ],
-   "near": [
-    382,
-    683
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "ponzo|person",
-   "level": "ponzo",
-   "target": "person",
-   "rep": 1,
-   "bg": "bg_ponzo_a.png",
-   "sprite": "sprite_person.png",
-   "anchor": [
-    17.0,
-    101
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "ponzo|person",
-   "level": "ponzo",
-   "target": "person",
-   "rep": 2,
-   "bg": "bg_ponzo_b.png",
-   "sprite": "sprite_person.png",
-   "anchor": [
-    17.0,
-    101
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "wire|person",
-   "level": "wire",
-   "target": "person",
-   "rep": 1,
-   "bg": "bg_L2_wire_floortiles.png",
-   "sprite": "sprite_person.png",
-   "anchor": [
-    17.0,
-    101
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "wire|person",
-   "level": "wire",
-   "target": "person",
-   "rep": 2,
-   "bg": "bg_L2_wire_boxtiles.png",
-   "sprite": "sprite_person.png",
-   "anchor": [
-    17.0,
-    101
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "textured|person",
-   "level": "textured",
-   "target": "person",
-   "rep": 1,
-   "bg": "bg_L3_corridor_fog0.0.jpg",
-   "sprite": "sprite_person.png",
-   "anchor": [
-    17.0,
-    101
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "textured|person",
-   "level": "textured",
-   "target": "person",
-   "rep": 2,
-   "bg": "bg_L3_road_fog0.0.jpg",
-   "sprite": "sprite_person.png",
-   "anchor": [
-    17.0,
-    101
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "photo|person",
-   "level": "photo",
-   "target": "person",
-   "rep": 1,
-   "bg": "bg_hallway_s1.jpg",
-   "sprite": "sprite_person.png",
-   "anchor": [
-    17.0,
-    101
-   ],
-   "far": [
-    387,
-    443
-   ],
-   "near": [
-    387,
-    668
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "photo|person",
-   "level": "photo",
-   "target": "person",
-   "rep": 2,
-   "bg": "bg_country_road_s0.jpg",
-   "sprite": "sprite_person.png",
-   "anchor": [
-    17.0,
-    101
-   ],
-   "far": [
-    382,
-    458
-   ],
-   "near": [
-    382,
-    683
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "scrambled|sphere",
-   "level": "scrambled",
-   "target": "sphere",
-   "rep": 1,
-   "bg": "bg_hallway_s1_scr.jpg",
-   "sprite": "sprite_sphere.png",
-   "anchor": [
-    32.0,
-    64
-   ],
-   "far": [
-    387,
-    443
-   ],
-   "near": [
-    387,
-    668
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "scrambled|sphere",
-   "level": "scrambled",
-   "target": "sphere",
-   "rep": 2,
-   "bg": "bg_country_road_s0_scr.jpg",
-   "sprite": "sprite_sphere.png",
-   "anchor": [
-    32.0,
-    64
-   ],
-   "far": [
-    382,
-    458
-   ],
-   "near": [
-    382,
-    683
-   ],
-   "far_scale": 1.0
-  },
-  {
    "cond": "blank|sphere",
    "level": "blank",
    "target": "sphere",
    "rep": 1,
    "bg": "bg_blank.png",
-   "sprite": "sprite_sphere.png",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
    "anchor": [
-    32.0,
-    64
+    105.0,
+    152.2625470897268
    ],
    "far": [
-    384,
-    459
+    384.0,
+    431.2
    ],
    "near": [
-    384,
-    684
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "blank|sphere_shadow",
+   "level": "blank",
+   "target": "sphere_shadow",
+   "rep": 1,
+   "bg": "bg_blank.png",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
    ],
    "far_scale": 1.0
   },
@@ -573,102 +55,613 @@
    "target": "sphere",
    "rep": 2,
    "bg": "bg_blank.png",
-   "sprite": "sprite_sphere.png",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
    "anchor": [
-    32.0,
-    64
+    105.0,
+    152.2625470897268
    ],
    "far": [
-    384,
-    459
+    384.0,
+    431.2
    ],
    "near": [
-    384,
-    684
+    384.0,
+    592.06
    ],
    "far_scale": 1.0
   },
   {
-   "cond": "scrambled|person",
-   "level": "scrambled",
-   "target": "person",
-   "rep": 1,
-   "bg": "bg_hallway_s1_scr.jpg",
-   "sprite": "sprite_person.png",
-   "anchor": [
-    17.0,
-    101
-   ],
-   "far": [
-    387,
-    443
-   ],
-   "near": [
-    387,
-    668
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "scrambled|person",
-   "level": "scrambled",
-   "target": "person",
-   "rep": 2,
-   "bg": "bg_country_road_s0_scr.jpg",
-   "sprite": "sprite_person.png",
-   "anchor": [
-    17.0,
-    101
-   ],
-   "far": [
-    382,
-    458
-   ],
-   "near": [
-    382,
-    683
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "blank|person",
+   "cond": "blank|sphere_shadow",
    "level": "blank",
-   "target": "person",
-   "rep": 1,
-   "bg": "bg_blank.png",
-   "sprite": "sprite_person.png",
-   "anchor": [
-    17.0,
-    101
-   ],
-   "far": [
-    384,
-    459
-   ],
-   "near": [
-    384,
-    684
-   ],
-   "far_scale": 1.0
-  },
-  {
-   "cond": "blank|person",
-   "level": "blank",
-   "target": "person",
+   "target": "sphere_shadow",
    "rep": 2,
    "bg": "bg_blank.png",
-   "sprite": "sprite_person.png",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
    "anchor": [
-    17.0,
-    101
+    105.0,
+    152.2625470897268
    ],
    "far": [
-    384,
-    459
+    384.0,
+    431.2
    ],
    "near": [
-    384,
-    684
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "scrambled|sphere",
+   "level": "scrambled",
+   "target": "sphere",
+   "rep": 1,
+   "bg": "bg_scr_01_oak.jpg",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "scrambled|sphere",
+   "level": "scrambled",
+   "target": "sphere",
+   "rep": 2,
+   "bg": "bg_scr_02_travertine.jpg",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "scrambled|sphere",
+   "level": "scrambled",
+   "target": "sphere",
+   "rep": 3,
+   "bg": "bg_scr_04_terrazzo.jpg",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "scrambled|sphere",
+   "level": "scrambled",
+   "target": "sphere",
+   "rep": 4,
+   "bg": "bg_scr_05_concrete.jpg",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "scrambled|sphere_shadow",
+   "level": "scrambled",
+   "target": "sphere_shadow",
+   "rep": 1,
+   "bg": "bg_scr_01_oak.jpg",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "scrambled|sphere_shadow",
+   "level": "scrambled",
+   "target": "sphere_shadow",
+   "rep": 2,
+   "bg": "bg_scr_02_travertine.jpg",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "ponzo|sphere",
+   "level": "ponzo",
+   "target": "sphere",
+   "rep": 1,
+   "bg": "bg_ponzo_01_rails.png",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "ponzo|sphere_shadow",
+   "level": "ponzo",
+   "target": "sphere_shadow",
+   "rep": 1,
+   "bg": "bg_ponzo_01_rails.png",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "ponzo|sphere",
+   "level": "ponzo",
+   "target": "sphere",
+   "rep": 2,
+   "bg": "bg_ponzo_02_outline.png",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "ponzo|sphere_shadow",
+   "level": "ponzo",
+   "target": "sphere_shadow",
+   "rep": 2,
+   "bg": "bg_ponzo_02_outline.png",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "wire|sphere",
+   "level": "wire",
+   "target": "sphere",
+   "rep": 1,
+   "bg": "bg_wire_01_floor.png",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "wire|sphere_shadow",
+   "level": "wire",
+   "target": "sphere_shadow",
+   "rep": 1,
+   "bg": "bg_wire_01_floor.png",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "wire|sphere",
+   "level": "wire",
+   "target": "sphere",
+   "rep": 2,
+   "bg": "bg_wire_02_hall.png",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "wire|sphere_shadow",
+   "level": "wire",
+   "target": "sphere_shadow",
+   "rep": 2,
+   "bg": "bg_wire_02_hall.png",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "clay|sphere",
+   "level": "clay",
+   "target": "sphere",
+   "rep": 1,
+   "bg": "bg_clay_01_hall.jpg",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "clay|sphere_shadow",
+   "level": "clay",
+   "target": "sphere_shadow",
+   "rep": 1,
+   "bg": "bg_clay_01_hall.jpg",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "clay|sphere",
+   "level": "clay",
+   "target": "sphere",
+   "rep": 2,
+   "bg": "bg_clay_02_courtyard.jpg",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "clay|sphere_shadow",
+   "level": "clay",
+   "target": "sphere_shadow",
+   "rep": 2,
+   "bg": "bg_clay_02_courtyard.jpg",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "pbr|sphere",
+   "level": "pbr",
+   "target": "sphere",
+   "rep": 1,
+   "bg": "bg_pbr_01_oak.jpg",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "pbr|sphere_shadow",
+   "level": "pbr",
+   "target": "sphere_shadow",
+   "rep": 1,
+   "bg": "bg_pbr_01_oak.jpg",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "pbr|sphere",
+   "level": "pbr",
+   "target": "sphere",
+   "rep": 2,
+   "bg": "bg_pbr_02_travertine.jpg",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "pbr|sphere_shadow",
+   "level": "pbr",
+   "target": "sphere_shadow",
+   "rep": 2,
+   "bg": "bg_pbr_02_travertine.jpg",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "pbr|sphere",
+   "level": "pbr",
+   "target": "sphere",
+   "rep": 3,
+   "bg": "bg_pbr_04_terrazzo.jpg",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "pbr|sphere_shadow",
+   "level": "pbr",
+   "target": "sphere_shadow",
+   "rep": 3,
+   "bg": "bg_pbr_04_terrazzo.jpg",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "pbr|sphere",
+   "level": "pbr",
+   "target": "sphere",
+   "rep": 4,
+   "bg": "bg_pbr_05_concrete.jpg",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
+   ],
+   "far_scale": 1.0
+  },
+  {
+   "cond": "pbr|sphere_shadow",
+   "level": "pbr",
+   "target": "sphere_shadow",
+   "rep": 4,
+   "bg": "bg_pbr_05_concrete.jpg",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
+   "anchor": [
+    105.0,
+    152.2625470897268
+   ],
+   "far": [
+    384.0,
+    431.2
+   ],
+   "near": [
+    384.0,
+    592.06
    ],
    "far_scale": 1.0
   }
@@ -680,18 +673,19 @@
    "target": "sphere",
    "rep": 1,
    "bg": "bg_blank.png",
-   "sprite": "sprite_sphere.png",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
    "anchor": [
-    32.0,
-    64
+    105.0,
+    152.2625470897268
    ],
    "far": [
-    384,
-    459
+    384.0,
+    431.2
    ],
    "near": [
-    384,
-    684
+    384.0,
+    592.06
    ],
    "far_scale": 1.15
   },
@@ -701,18 +695,19 @@
    "target": "sphere",
    "rep": 1,
    "bg": "bg_blank.png",
-   "sprite": "sprite_sphere.png",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
    "anchor": [
-    32.0,
-    64
+    105.0,
+    152.2625470897268
    ],
    "far": [
-    384,
-    459
+    384.0,
+    431.2
    ],
    "near": [
-    384,
-    684
+    384.0,
+    592.06
    ],
    "far_scale": 0.87
   }
@@ -721,45 +716,46 @@
   {
    "cond": "practice",
    "level": "practice",
-   "target": "person",
+   "target": "sphere",
    "rep": 1,
    "bg": "bg_blank.png",
-   "sprite": "sprite_person.png",
+   "sprite": "sprite_cycles_sphere.png",
+   "sprite_scale": 0.5,
    "anchor": [
-    17.0,
-    101
+    105.0,
+    152.2625470897268
    ],
    "far": [
-    384,
-    459
+    384.0,
+    431.2
    ],
    "near": [
-    384,
-    684
+    384.0,
+    592.06
    ],
    "far_scale": 1.0
   },
   {
    "cond": "practice",
    "level": "practice",
-   "target": "sphere",
+   "target": "sphere_shadow",
    "rep": 2,
    "bg": "bg_blank.png",
-   "sprite": "sprite_sphere.png",
+   "sprite": "sprite_cycles_sphere_shadow.png",
+   "sprite_scale": 0.5,
    "anchor": [
-    32.0,
-    64
+    105.0,
+    152.2625470897268
    ],
    "far": [
-    384,
-    459
+    384.0,
+    431.2
    ],
    "near": [
-    384,
-    684
+    384.0,
+    592.06
    ],
    "far_scale": 1.0
   }
- ],
- "canvas": 768
+ ]
 }

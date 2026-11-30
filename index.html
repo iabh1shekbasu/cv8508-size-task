@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Size Matching Study</title>
+<title>Size Matching Study (3D Scenes)</title>
 <style>
   :root { --bg:#7f7f7f; --panel:#f4f4f2; --ink:#1d1d1f; --muted:#55555a; --accent:#2b59c3; }
   html,body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
-  .panel { max-width:720px; margin:32px auto; padding:24px 28px; background:var(--panel); border-radius:10px; }
+  .panel { max-width:740px; margin:32px auto; padding:24px 28px; background:var(--panel); border-radius:10px; }
   h1 { font-size:22px; margin:0 0 12px; }
   p, li { color:var(--ink); }
   .muted { color:var(--muted); font-size:14px; }
@@ -25,14 +25,15 @@
   .scorecard h2 { font-size:18px; margin:0 0 8px; color:#1d1d1f; }
   .scorecard h3 { font-size:14.5px; margin:16px 0 8px; color:#1d1d1f; text-transform:uppercase; letter-spacing:0.03em; }
   .sc-bars { display:flex; flex-direction:column; gap:8px; margin:10px 0 14px; }
-  .sc-row { display:grid; grid-template-columns:195px 1fr 56px; gap:10px; align-items:center; font-size:13.5px; }
-  .sc-track { background:#eceff4; border-radius:99px; height:12px; overflow:hidden; }
+  .sc-row { display:grid; grid-template-columns:220px 1fr 56px; gap:10px; align-items:center; font-size:13.5px; }
+  .sc-track { background:#eceff4; border-radius:99px; height:12px; overflow:hidden; position:relative; }
   .sc-fill { background:#2b59c3; height:100%; border-radius:99px; min-width:3px; }
   .sc-fill.ctrl { background:#6c7a89; }
+  .sc-fill.shadow { background:#d55e00; }
   .sc-num { font-weight:700; text-align:right; color:#1d1d1f; }
   .sc-box { font-size:14px; color:#222; background:#f7f8fa; border:1px solid #e4e7ee; padding:11px 14px; border-radius:8px; margin:10px 0; }
   .sc-note { font-size:14px; color:#1d2b40; background:#eef4fc; border-left:3px solid #2b59c3; padding:11px 14px; border-radius:6px; margin:12px 0 8px; }
-  @media (max-width:600px){ .sc-row { grid-template-columns:135px 1fr 48px; font-size:12.5px; } }
+  @media (max-width:600px){ .sc-row { grid-template-columns:145px 1fr 48px; font-size:12.5px; } }
   kbd { background:#fff; border:1px solid #999; border-radius:4px; padding:0 5px; font-size:13px; }
   @media (max-width:760px){ .panel{ margin:16px; padding:16px; } }
 </style>
@@ -50,14 +51,14 @@
 </form>
 
 <div class="panel" id="p_intro">
-  <h1>Size matching (about 4 minutes)</h1>
-  <p>You will see 36 short pictures that each contain two copies of an object, one higher and one lower in the picture.
-     Your task is to change the size of the <b>lower</b> object until the two objects <b>look the same size to you</b>.</p>
-  <p>Use the <kbd>&uarr;</kbd> / <kbd>&darr;</kbd> arrow keys (or mouse wheel) to resize the lower object, then press <kbd>Enter</kbd> to continue.
+  <h1>Size matching study (about 4 minutes)</h1>
+  <p>You will see 34 short pictures that each contain two spheres, one higher and one lower in the picture.
+     Your task is to change the size of the <b>lower</b> sphere until the two spheres <b>look the same size to you</b>.</p>
+  <p>Use the <kbd>&uarr;</kbd> / <kbd>&darr;</kbd> arrow keys (or mouse wheel) to resize the lower sphere, then press <kbd>Enter</kbd> to continue.
      If it already looks equal without changing, press <kbd>Enter</kbd> twice to confirm as-is.</p>
   <p class="muted">Use a laptop or desktop with a keyboard, in a quiet place. Sit at about arm's length (57 cm) from the screen
      and keep this distance during the session. Participation is voluntary and anonymous; you can stop at any time by closing the tab.</p>
-  <div class="row"><label>Your initials or code: <input type="text" id="pid" placeholder="e.g. P01 or AB"></label></div>
+  <div class="row"><label>Your initials or code: <input type="text" id="pid" placeholder="e.g. P01 or HK"></label></div>
   <p></p>
   <button class="primary" id="b_intro">Continue</button>
 </div>
@@ -76,11 +77,11 @@
   <h1>Instructions</h1>
   <p id="instrtext"></p>
   <ul>
-    <li><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> (or the mouse wheel): make the lower object bigger / smaller.</li>
+    <li><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> (or the mouse wheel): make the lower sphere bigger / smaller.</li>
     <li>Hold <kbd>Shift</kbd> for fine steps.</li>
     <li><kbd>Enter</kbd> or <kbd>Space</kbd>: confirm and go to the next picture (if the starting size already looks equal, press twice to confirm as-is).</li>
   </ul>
-  <p class="muted">There are no right or wrong answers. Do not measure with your fingers or the mouse pointer; go with how the objects look.
+  <p class="muted">There are no right or wrong answers. Do not measure with your fingers or the mouse pointer; go with how the spheres look.
      The first 2 pictures are practice.</p>
   <button class="primary" id="b_instr">Start</button>
 </div>
@@ -108,8 +109,8 @@
   const qs = new URLSearchParams(location.search);
   const INSTR = qs.get('instr') === 'objective' ? 'objective' : 'apparent';
   const TEXT = {
-    apparent: 'Change the size of the lower object until the two objects look equal in size, as they appear in the picture. Judge how big they look, not how big you think they would be in real life.',
-    objective: 'Imagine the scene is real. Change the size of the lower object until the two objects would be the same physical size in the real scene.'
+    apparent: 'Change the size of the lower sphere until the two spheres look equal in size, as they appear in the picture. Judge how big they look, not how big you think they would be in real life.',
+    objective: 'Imagine the scene is real. Change the size of the lower sphere until the two spheres would be the same physical size in the real scene.'
   };
   const STIM_MM = 160;                  // stimulus width on screen (mm); ~16 deg at 57 cm
   const COARSE = 1.03, FINE = 1.005, SMIN = 0.4, SMAX = 4.5;
@@ -146,7 +147,8 @@
     data = { meta: { participant: pid, seed, instr: INSTR, px_per_mm: pxPerMm, stim_mm_requested: STIM_MM,
                      stim_css_px: cssW, stim_mm_actual: cssW / pxPerMm, viewing_distance_cm: 57,
                      screen: [screen.width, screen.height], window: [innerWidth, innerHeight], dpr: devicePixelRatio,
-                     ua: navigator.userAgent, started: new Date().toISOString(), version: 'size-task-v2' }, trials: [] };
+                     ua: navigator.userAgent, started: new Date().toISOString(),
+                     version: D.version || 'cycles-size-task-v3', R_GT: D.R_GT || 1.9016 }, trials: [] };
     show(null); $('stage').style.display = 'block'; ti = 0; next();
   }
 
@@ -155,9 +157,10 @@
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.clearRect(0, 0, N, N); g.drawImage(imgs[t.bg], 0, 0, N, N);
     const sp = imgs[t.sprite];
+    const bs = t.sprite_scale || 1;
     for (const [pt, sc] of [[t.far, t.far_scale], [t.near, s]]) {
-      const w = sp.width * sc, h = sp.height * sc;
-      let x0 = pt[0] - t.anchor[0] * sc, y0 = pt[1] - t.anchor[1] * sc;
+      const w = sp.width * bs * sc, h = sp.height * bs * sc;
+      let x0 = pt[0] - t.anchor[0] * bs * sc, y0 = pt[1] - t.anchor[1] * bs * sc;
       if (Math.abs(sc - 1) < 1e-9) { x0 = Math.round(x0); y0 = Math.round(y0); }
       g.drawImage(sp, x0, y0, w, h);
     }
@@ -173,7 +176,7 @@
     $('hud').textContent = '';
     active = false;
     setTimeout(() => { draw(t); tStart = performance.now(); active = true;
-      $('hud').textContent = (t.practice ? 'Practice  ' : '') + 'Picture ' + (ti + 1) + ' of ' + trials.length + '   |   up/down: resize lower object   Enter: confirm'; }, 500);
+      $('hud').textContent = (t.practice ? 'Practice  ' : '') + 'Picture ' + (ti + 1) + ' of ' + trials.length + '   |   up/down: resize lower sphere   Enter: confirm'; }, 500);
   }
 
   function adjust(f){ s = Math.min(SMAX, Math.max(SMIN, s * f)); nKeys++; draw(trials[ti]); }
@@ -233,57 +236,58 @@
     const byCond = c => main.filter(t => t.cond === c).map(t => t.pse);
 
     const ctrl = byLvl('blank').concat(byLvl('scrambled'));
-    const po = byLvl('ponzo'), wi = byLvl('wire'), tx = byLvl('textured'), ph = byLvl('photo');
-    const pSph = byCond('photo|sphere'), pSh = byCond('photo|sphere_shadow');
+    const po = byLvl('ponzo'), wi = byLvl('wire'), cl = byLvl('clay');
+    const pFloat = byCond('pbr|sphere'), pSh = byCond('pbr|sphere_shadow');
 
     const rows = [];
-    if (ctrl.length) rows.push(['Grey & scrambled (no depth)', pctNum(gmean(ctrl)), true]);
-    if (po.length) rows.push(['Simple converging lines', pctNum(gmean(po)), false]);
-    if (wi.length) rows.push(['3D wireframe drawings', pctNum(gmean(wi)), false]);
-    if (tx.length) rows.push(['3D textured rooms & roads', pctNum(gmean(tx)), false]);
-    if (ph.length) rows.push(['Real photos (hallway & road)', pctNum(gmean(ph)), false]);
+    if (ctrl.length) rows.push(['Grey & scrambled controls', pctNum(gmean(ctrl)), 'ctrl']);
+    if (po.length) rows.push(['2D converging lines (Ponzo)', pctNum(gmean(po)), '']);
+    if (wi.length) rows.push(['3D wireframe corridor', pctNum(gmean(wi)), '']);
+    if (cl.length) rows.push(['3D matte clay corridor', pctNum(gmean(cl)), '']);
+    if (pFloat.length) rows.push(['Photorealistic PBR (floating)', pctNum(gmean(pFloat)), '']);
+    if (pSh.length) rows.push(['Photorealistic PBR (+ shadow)', pctNum(gmean(pSh)), 'shadow']);
 
-    const maxAbs = Math.max(40, ...rows.map(r => Math.abs(r[1])));
-    const barsHtml = rows.map(([lbl, p, isCtrl]) => {
+    const maxAbs = Math.max(50, ...rows.map(r => Math.abs(r[1])));
+    const barsHtml = rows.map(([lbl, p, cls]) => {
       const w = Math.max(2, Math.min(100, Math.round(Math.abs(p) / maxAbs * 100)));
       const sign = (p >= 0 ? '+' : '') + p + '%';
       return '<div class="sc-row"><div>' + lbl + '</div>' +
-             '<div class="sc-track"><div class="sc-fill' + (isCtrl ? ' ctrl' : '') + '" style="width:' + w + '%"></div></div>' +
+             '<div class="sc-track"><div class="sc-fill' + (cls ? ' ' + cls : '') + '" style="width:' + w + '%"></div></div>' +
              '<div class="sc-num">' + sign + '</div></div>';
     }).join('');
 
     let shadowHtml = '';
-    if (pSph.length && pSh.length) {
-      const a = pctNum(gmean(pSph)), b = pctNum(gmean(pSh));
+    if (pFloat.length && pSh.length) {
+      const a = pctNum(gmean(pFloat)), b = pctNum(gmean(pSh));
       const aTxt = (a >= 0 ? '+' : '') + a + '%', bTxt = (b >= 0 ? '+' : '') + b + '%';
       const detail = (b > a + 3)
-        ? 'Adding just that tiny shadow made the upper ball look noticeably larger — because shadows visually anchor floating objects onto the floor!'
-        : 'In our study we test whether grounding a floating ball with a tiny contact shadow makes the illusion jump.';
-      shadowHtml = '<div class="sc-box"><b>The hidden shadow test:</b> In the real hallway &amp; road photos, the floating ball gave you a <b>' + aTxt +
-        '</b> illusion, while adding a tiny shadow underneath it gave <b>' + bTxt + '</b>. ' + detail + '</div>';
+        ? 'Adding just that tiny ray-traced contact shadow made the upper sphere look noticeably larger — because shadows anchor floating objects onto the 3D floor!'
+        : 'In our study we compare how strongly contact shadows anchor floating objects onto the receding 3D floor for humans versus AI depth models.';
+      shadowHtml = '<div class="sc-box"><b>The hidden contact-shadow test:</b> In the 4 photorealistic 3D corridors, the floating spheres gave you a <b>' + aTxt +
+        '</b> illusion, while adding a tiny contact shadow underneath gave <b>' + bTxt + '</b>. ' + detail + '</div>';
     }
 
     const ctrlNote = ctrl.length
-      ? ' On the plain grey &amp; scrambled control images (no depth cues), you stayed within <b>' + Math.abs(pctNum(gmean(ctrl))) + '%</b> of exact true size.'
+      ? ' On the grey &amp; scrambled controls (no 3D depth), you stayed within <b>' + Math.abs(pctNum(gmean(ctrl))) + '%</b> of exact pixel size.'
       : '';
 
     const youLines = po.length ? '<b>' + fmtPct(gmean(po)) + '</b>' : 'a modest illusion';
-    const youPhoto = ph.length ? '<b>' + fmtPct(gmean(ph)) + '</b>' : 'a clear illusion';
+    const youShadow = pSh.length ? '<b>' + fmtPct(gmean(pSh)) + '</b>' : 'a clear illusion';
 
     const sc = $('scorecard');
     sc.innerHTML =
       '<h2>What Was This Study Actually About?</h2>' +
-      '<p style="margin:0 0 10px;font-size:14.5px"><b>Surprise:</b> On almost every picture, the upper and lower objects started out the <b>exact same size in pixels</b>! ' +
-      'When a scene makes the upper object look farther away (like down a hallway or highway), your brain automatically makes it <i>look bigger</i> — a classic visual effect called <b>size constancy</b>. ' +
-      'The bars below show how much larger your brain made the upper object appear compared to its real pixel size.</p>' +
-      '<h3>Your Illusion Ladder</h3>' +
+      '<p style="margin:0 0 10px;font-size:14.5px"><b>Surprise:</b> On every main picture, the upper and lower spheres were the <b>exact same size in pixels</b>! ' +
+      'Every scene was rendered from the same calibrated 3D corridor where the upper floor spot is physically <b>1.90&times; farther away (+90%)</b> than the lower spot. ' +
+      'Your brain automatically rescales apparent size with perceived distance (<b>Emmert&rsquo;s Law / size constancy</b>).</p>' +
+      '<h3>Your 6-Stage Illusion Ladder</h3>' +
       '<div class="sc-bars">' + barsHtml + '</div>' +
-      '<p class="muted" style="margin:0 0 10px">0% = matched exact pixel size. Higher % = stronger 3D size illusion.' + ctrlNote + '</p>' +
+      '<p class="muted" style="margin:0 0 10px">0% = matched exact pixel size. +90% = full 3D physical corridor ratio (1.90&times;).' + ctrlNote + '</p>' +
       shadowHtml +
-      '<div class="sc-note"><b>Your Brain vs. 3D AI Models:</b> We ran the exact same 36 images through leading AI depth models (Apple Depth Pro, MoGe-2, ZoeDepth).<br>' +
-      '&bull; <b>Simple converging lines:</b> You saw ' + youLines + ' — AI models see almost <b>0%</b> (they miss the classic 2-line illusion!).<br>' +
-      '&bull; <b>Real hallway &amp; road photos:</b> You saw ' + youPhoto + ' — AI models wildly overshoot at <b>+130% to +250%</b>!</div>' +
-      '<p class="muted" style="margin:10px 0 0">Thank you for helping with our vision research project! Please don&rsquo;t spoil the secret for anyone else who hasn&rsquo;t tried it yet.</p>';
+      '<div class="sc-note"><b>Your Brain vs. Exact 3D Physics (+90%) vs. AI Depth Models:</b> We ran these exact calibrated Cycles pictures through Apple Depth Pro, MoGe-2, and ZoeDepth.<br>' +
+      '&bull; <b>2D converging lines:</b> You saw ' + youLines + ' — AI depth models see almost <b>0%</b> without shadows (<b>-7% to +4%</b>), jumping to <b>+14% to +29%</b> only when a shadow is added.<br>' +
+      '&bull; <b>Photorealistic 3D corridors (floating vs. contact shadow):</b> Without shadows, Depth Pro &amp; MoGe-2 see almost nothing (<b>+1% to +6%</b>); adding the tiny contact shadow snaps them straight onto exact physical 3D reality (<b>+85% to +90%</b> vs. true <b>+90%</b>), compared to your ' + youShadow + '!</div>' +
+      '<p class="muted" style="margin:10px 0 0">Thank you for helping with our MBZUAI vision research project! Please don&rsquo;t spoil the secret for anyone else who hasn&rsquo;t tried it yet.</p>';
     sc.style.display = 'block';
   }
 
@@ -307,7 +311,7 @@
   function download(){
     const blob = new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = 'size_task_' + data.meta.participant.replace(/[^A-Za-z0-9_-]/g, '') + '_' + Date.now() + '.json';
+    a.download = 'cycles_size_task_' + data.meta.participant.replace(/[^A-Za-z0-9_-]/g, '') + '_' + Date.now() + '.json';
     document.body.appendChild(a); a.click(); a.remove();
   }
   window.__pilot = { get data(){ return data; }, get trial(){ return trials[ti]; }, get s(){ return s; }, get active(){ return active; },
