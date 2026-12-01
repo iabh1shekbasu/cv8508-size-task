@@ -601,8 +601,9 @@
       $('p1_backup_row').style.display = 'none';
     } else {
       box.className = 'status-err';
-      box.textContent = 'Error: could not save your Part 1 responses to the server. Please click Retry or download the .json backup below and send it to Abhishek.Basu@mbzuai.ac.ae.';
+      box.textContent = 'Error: could not save your Part 1 responses to the server. A .json backup has been downloaded automatically — please email it to Abhishek.Basu@mbzuai.ac.ae (or click Retry / Download below).';
       $('p1_backup_row').style.display = 'flex';
+      downloadJson(p1Data, 'survey_v4_part1_' + PARTICIPANT_ID);
     }
     return res.ok;
   }
@@ -768,33 +769,39 @@
     return res.ok;
   }
 
+  let autoDownloadCount = 0;
+  function triggerFinalBackup(){
+    const bundle = { participant_id: PARTICIPANT_ID, part1: p1Data, part2: p2Data };
+    downloadJson(bundle, 'survey_v4_responses_' + PARTICIPANT_ID);
+    autoDownloadCount++;
+  }
+
   async function finishPart2(){
     const catchTrials = p2Data.trials.filter(t => t.is_catch);
     const nFail = catchTrials.filter(t => !t.correct).length;
     p2Data.catch_summary = { n_catch: catchTrials.length, n_failed: nFail, flagged: nFail >= D2.catch_flag_min_fails };
     p2Data.meta.finished = new Date().toISOString();
-    showFinalScreen();
+    showFinalScreen(false);
     await savePart2();
+    triggerFinalBackup();
   }
 
-  function showFinalScreen(){
+  function showFinalScreen(autoBackupNow = true){
     showPanel('p_end');
     const b1 = $('final_p1_status');
     if (p1Saved) {
       b1.className = 'status-ok';
-      b1.textContent = 'Responses saved — Part 1 confirmed by server under study ID ' + PARTICIPANT_ID + '.';
+      b1.textContent = 'Responses saved — Part 1 confirmed by server under study ID ' + PARTICIPANT_ID + ' (a .json backup copy also downloads automatically).';
     } else {
       b1.className = 'status-err';
-      b1.textContent = 'Part 1 could not be saved to the server. Please download the .json backup below and email it to Abhishek.Basu@mbzuai.ac.ae.';
+      b1.textContent = 'Part 1 could not be saved to the server. A .json backup has been downloaded — please email it to Abhishek.Basu@mbzuai.ac.ae.';
     }
     renderScorecard();
+    if (autoBackupNow) triggerFinalBackup();
   }
 
   $('b_retry_p2').onclick = savePart2;
-  $('b_dl_all').onclick = () => {
-    const bundle = { participant_id: PARTICIPANT_ID, part1: p1Data, part2: p2Data };
-    downloadJson(bundle, 'survey_v4_responses_' + PARTICIPANT_ID);
-  };
+  $('b_dl_all').onclick = triggerFinalBackup;
 
   function downloadJson(obj, stem){
     const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
@@ -860,7 +867,8 @@
     get trials1(){ return trials1; },
     get trials2(){ return trials2; },
     get p1Saved(){ return p1Saved; },
-    get p2Saved(){ return p2Saved; }
+    get p2Saved(){ return p2Saved; },
+    get autoDownloadCount(){ return autoDownloadCount; }
   };
 })();
 </script>
