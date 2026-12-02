@@ -572,47 +572,60 @@
   }
 
   // ---- Screen 5: Demographics + Save Part 1 BEFORE Part 2! ----
+  let savingP1 = false;
   async function savePart1(){
-    const box = $('p1_status');
-    box.className = 'status-warn';
-    box.textContent = 'Saving your Part 1 responses...';
-    const res = await postNetlifyForm('v4-part1-size', {
-      participant_id: PARTICIPANT_ID,
-      version: D1.version,
-      calibration_status: p1Data.meta.calibration_status,
-      px_per_mm: String(p1Data.meta.px_per_mm),
-      n_trials: String(p1Data.trials.length),
-      n_catch_failed: String(p1Data.catch_summary.n_failed),
-      catch_flagged: String(p1Data.catch_summary.flagged),
-      device_type: p1Data.demographics.device_type,
-      vision: p1Data.demographics.normal_or_corrected_vision,
-      age_range: p1Data.demographics.age_range,
-      started: p1Data.meta.started,
-      finished: p1Data.meta.finished,
-      payload: JSON.stringify(p1Data)
-    });
-    // Retry consent registry quietly if it failed earlier
-    if (!consentSaved && res.ok) {
-      const cr = await postNetlifyForm('v4-consent-registry', {
+    if (savingP1) return p1Saved;
+    savingP1 = true;
+    $('b_retry_p1').disabled = true;
+    $('b_start_p2').disabled = true;
+    $('b_skip_p2').disabled = true;
+    try {
+      const box = $('p1_status');
+      box.className = 'status-warn';
+      box.textContent = 'Saving your Part 1 responses...';
+      const res = await postNetlifyForm('v4-part1-size', {
         participant_id: PARTICIPANT_ID,
-        participant_name: consentName || '(not_provided)',
-        consented_18_plus: 'true',
-        timestamp_utc: p1Data.meta.started
+        version: D1.version,
+        calibration_status: p1Data.meta.calibration_status,
+        px_per_mm: String(p1Data.meta.px_per_mm),
+        n_trials: String(p1Data.trials.length),
+        n_catch_failed: String(p1Data.catch_summary.n_failed),
+        catch_flagged: String(p1Data.catch_summary.flagged),
+        device_type: p1Data.demographics.device_type,
+        vision: p1Data.demographics.normal_or_corrected_vision,
+        age_range: p1Data.demographics.age_range,
+        started: p1Data.meta.started,
+        finished: p1Data.meta.finished,
+        payload: JSON.stringify(p1Data)
       });
-      consentSaved = cr.ok;
+      // Retry consent registry quietly if it failed earlier
+      if (!consentSaved && res.ok) {
+        const cr = await postNetlifyForm('v4-consent-registry', {
+          participant_id: PARTICIPANT_ID,
+          participant_name: consentName || '(not_provided)',
+          consented_18_plus: 'true',
+          timestamp_utc: p1Data.meta.started
+        });
+        consentSaved = cr.ok;
+      }
+      p1Saved = res.ok;
+      if (res.ok) {
+        box.className = 'status-ok';
+        box.textContent = 'Responses saved (Part 1 confirmed by server under study ID ' + PARTICIPANT_ID + ').';
+        $('p1_backup_row').style.display = 'none';
+      } else {
+        box.className = 'status-err';
+        box.textContent = 'Error: could not save your Part 1 responses to the server. A .json backup has been downloaded automatically; please email it to Abhishek.Basu@mbzuai.ac.ae (or click Retry / Download below).';
+        $('p1_backup_row').style.display = 'flex';
+        downloadJson(p1Data, 'survey_v4_part1_' + PARTICIPANT_ID);
+      }
+      return res.ok;
+    } finally {
+      savingP1 = false;
+      $('b_retry_p1').disabled = false;
+      $('b_start_p2').disabled = false;
+      $('b_skip_p2').disabled = false;
     }
-    p1Saved = res.ok;
-    if (res.ok) {
-      box.className = 'status-ok';
-      box.textContent = 'Responses saved (Part 1 confirmed by server under study ID ' + PARTICIPANT_ID + ').';
-      $('p1_backup_row').style.display = 'none';
-    } else {
-      box.className = 'status-err';
-      box.textContent = 'Error: could not save your Part 1 responses to the server. A .json backup has been downloaded automatically; please email it to Abhishek.Basu@mbzuai.ac.ae (or click Retry / Download below).';
-      $('p1_backup_row').style.display = 'flex';
-      downloadJson(p1Data, 'survey_v4_part1_' + PARTICIPANT_ID);
-    }
-    return res.ok;
   }
 
   $('b_demo').onclick = async () => {
@@ -762,32 +775,41 @@
     e.preventDefault();
   }, { passive: false });
 
+  let savingP2 = false;
   async function savePart2(){
-    const box = $('final_p2_status');
-    box.style.display = 'block';
-    box.className = 'status-warn';
-    box.textContent = 'Saving your Part 2 responses...';
-    const res = await postNetlifyForm('v4-part2-relief', {
-      participant_id: PARTICIPANT_ID,
-      version: D2.version,
-      n_trials: String(p2Data.trials.length),
-      n_catch_failed: String(p2Data.catch_summary.n_failed),
-      catch_flagged: String(p2Data.catch_summary.flagged),
-      started: p2Data.meta.started,
-      finished: p2Data.meta.finished,
-      payload: JSON.stringify(p2Data)
-    });
-    p2Saved = res.ok;
-    if (res.ok) {
-      box.className = 'status-ok';
-      box.textContent = 'Part 2 responses saved (confirmed by server under study ID ' + PARTICIPANT_ID + ').';
-      $('b_retry_p2').style.display = 'none';
-    } else {
-      box.className = 'status-err';
-      box.textContent = 'Error: could not save your Part 2 responses to the server. Please click Retry or download the .json backup below and send it to Abhishek.Basu@mbzuai.ac.ae.';
-      $('b_retry_p2').style.display = 'inline-block';
+    if (savingP2) return p2Saved;
+    savingP2 = true;
+    $('b_retry_p2').disabled = true;
+    try {
+      const box = $('final_p2_status');
+      box.style.display = 'block';
+      box.className = 'status-warn';
+      box.textContent = 'Saving your Part 2 responses...';
+      const res = await postNetlifyForm('v4-part2-relief', {
+        participant_id: PARTICIPANT_ID,
+        version: D2.version,
+        n_trials: String(p2Data.trials.length),
+        n_catch_failed: String(p2Data.catch_summary.n_failed),
+        catch_flagged: String(p2Data.catch_summary.flagged),
+        started: p2Data.meta.started,
+        finished: p2Data.meta.finished,
+        payload: JSON.stringify(p2Data)
+      });
+      p2Saved = res.ok;
+      if (res.ok) {
+        box.className = 'status-ok';
+        box.textContent = 'Part 2 responses saved (confirmed by server under study ID ' + PARTICIPANT_ID + ').';
+        $('b_retry_p2').style.display = 'none';
+      } else {
+        box.className = 'status-err';
+        box.textContent = 'Error: could not save your Part 2 responses to the server. Please click Retry or download the .json backup below and send it to Abhishek.Basu@mbzuai.ac.ae.';
+        $('b_retry_p2').style.display = 'inline-block';
+      }
+      return res.ok;
+    } finally {
+      savingP2 = false;
+      $('b_retry_p2').disabled = false;
     }
-    return res.ok;
   }
 
   let autoDownloadCount = 0;
