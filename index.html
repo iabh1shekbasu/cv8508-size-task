@@ -129,7 +129,7 @@
   <p>You will see short pictures that each contain two spheres, one higher and one lower in the picture (2 practice pictures + 33 trials).
      Your task is to resize the <b>lower</b> sphere until the two spheres <b>look the same size to you</b>.</p>
   <p>Use the <kbd>&uarr;</kbd> / <kbd>&darr;</kbd> arrow keys (or mouse wheel) to resize the lower sphere, then press <kbd>Enter</kbd> or <kbd>Space</kbd> to continue.
-     After Part 1 is saved, you will also have the option to complete a short <b>Part 2 (about 8 minutes, optional)</b>.</p>
+     After Part 1 is saved, you will also have the option to complete a short <b>Part 2 (about 2 minutes, optional)</b>.</p>
   <p class="muted">Please use a laptop, desktop, or tablet in a quiet place, sit at about arm&rsquo;s length (57 cm) from the screen, and keep that viewing distance steady.</p>
 
   <div class="consent-box">
@@ -239,13 +239,13 @@
   </div>
 
   <div class="box" style="margin-top:20px; border-left:4px solid var(--accent);">
-    <h2 style="margin-top:0">Part 2, about 8 minutes, optional.</h2>
+    <h2 style="margin-top:0">Part 2, about 2 minutes, optional.</h2>
     <p><b>Part 1 is saved before Part 2 starts, so stopping here loses nothing.</b></p>
-    <p>In Part 2, you will see close-up pictures of sand, plaster, mud, or snow containing a footprint or circular shape (4 practice pictures + 96 main trials + 4 quick check trials).
+    <p>In Part 2, you will see close-up pictures of textured ground surfaces (sand or snow, plus two check pictures) containing a footprint or circular shape (2 practice pictures + 24 main trials + 2 quick check trials, 28 in total).
        On each picture, press <kbd>D</kbd> or click <b>Dent (goes in)</b> if it looks pressed in, or press <kbd>B</kbd> or click <b>Bump (sticks out)</b> if it looks raised out.</p>
     <p class="small">Go with your immediate first impression. Your Part 2 answers are stored under your random study ID only (<span class="badge-id" id="pid_p2"></span>).</p>
     <div class="btn-row">
-      <button class="primary" id="b_start_p2">Start Part 2 (~8 minutes, optional)</button>
+      <button class="primary" id="b_start_p2">Start Part 2 (~2 minutes, optional)</button>
       <button class="secondary" id="b_skip_p2">Stop Here &amp; View My Results</button>
     </div>
   </div>
@@ -717,9 +717,9 @@
     active2 = false;
     $('p2_img').style.visibility = 'hidden';
     if (t.is_practice) {
-      $('hud2_top').innerHTML = '<span class="badge-prac">PRACTICE</span>Practice ' + t.prac_idx + ' of ' + t.prac_total + ' (not scored)';
+      $('hud2_top').innerHTML = '<span class="badge-prac">PRACTICE (not scored)</span>Trial ' + (t2i + 1) + ' of ' + trials2.length;
     } else {
-      $('hud2_top').textContent = 'Trial ' + t.scored_idx + ' of ' + t.scored_total;
+      $('hud2_top').textContent = 'Trial ' + (t2i + 1) + ' of ' + trials2.length;
     }
     setTimeout(async () => {
       try { await loadImg2(t.file); } catch (e) {}
@@ -747,7 +747,7 @@
     });
     t2i++;
     const mid = D2.practice.length + Math.floor((trials2.length - D2.practice.length) / 2);
-    if (t2i === mid && trials2.length >= 20) {
+    if (t2i === mid && trials2.length >= 40) {
       $('stage2').classList.remove('on');
       showPanel('p_break2');
       return;
