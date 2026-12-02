@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Visual Perception Study v4 — Size &amp; Relief (MBZUAI)</title>
+<title>Visual Perception Study v4: Size &amp; Relief (MBZUAI)</title>
 <style>
   :root {
     --bg:#7f7f7f; --panel:#f6f7f9; --card:#ffffff; --ink:#1d1d1f; --muted:#4f5660;
@@ -125,7 +125,7 @@
 
 <!-- =========================== SCREEN 1: CONSENT ========================= -->
 <div class="panel" id="p_intro">
-  <h1>Visual Perception Study — Part 1: Size Matching (about 4–5 minutes)</h1>
+  <h1>Visual Perception Study (Part 1: Size Matching, about 4–5 minutes)</h1>
   <p>You will see short pictures that each contain two spheres, one higher and one lower in the picture (2 practice pictures + 33 trials).
      Your task is to resize the <b>lower</b> sphere until the two spheres <b>look the same size to you</b>.</p>
   <p>Use the <kbd>&uarr;</kbd> / <kbd>&darr;</kbd> arrow keys (or mouse wheel) to resize the lower sphere, then press <kbd>Enter</kbd> or <kbd>Space</kbd> to continue.
@@ -175,7 +175,7 @@
     <li>Hold <kbd>Shift</kbd> while pressing arrow keys for fine adjustments.</li>
     <li><kbd>Enter</kbd> or <kbd>Space</kbd>: confirm and move to the next picture (if the starting size already looks equal, press <kbd>Enter</kbd> or <kbd>Space</kbd> twice to confirm as-is).</li>
   </ul>
-  <p class="muted">There are no trick questions — go with how the spheres look to you, without measuring with your fingers or cursor.
+  <p class="muted">There are no trick questions; go with how the spheres look to you, without measuring with your fingers or cursor.
      The first 2 pictures are clearly labelled <b>Practice</b> and do not count toward your results.</p>
   <div class="btn-row">
     <button class="primary" id="b_instr1">Start Part 1</button>
@@ -366,20 +366,25 @@
   // ---- Screen 1: Consent gate ----
   $('chk_consent').onchange = () => { $('b_intro').disabled = !$('chk_consent').checked; };
   $('b_intro').onclick = async () => {
-    if (!$('chk_consent').checked) return;
-    consentName = ($('pname').value || '').trim();
-    // Immediately post NAME + ID ONLY to separate registry form (never attached to answers!)
-    const res = await postNetlifyForm('v4-consent-registry', {
-      participant_id: PARTICIPANT_ID,
-      participant_name: consentName || '(not_provided)',
-      consented_18_plus: 'true',
-      timestamp_utc: new Date().toISOString()
-    });
-    consentSaved = res.ok;
-    // Clear name from DOM input so it's never lingering
-    $('pname').value = '';
-    showPanel('p_cal');
-    updCal();
+    if (!$('chk_consent').checked || $('b_intro').disabled) return;
+    $('b_intro').disabled = true;
+    try {
+      consentName = ($('pname').value || '').trim();
+      // Immediately post NAME + ID ONLY to separate registry form (never attached to answers!)
+      const res = await postNetlifyForm('v4-consent-registry', {
+        participant_id: PARTICIPANT_ID,
+        participant_name: consentName || '(not_provided)',
+        consented_18_plus: 'true',
+        timestamp_utc: new Date().toISOString()
+      });
+      consentSaved = res.ok;
+      // Clear name from DOM input so it's never lingering
+      $('pname').value = '';
+      showPanel('p_cal');
+      updCal();
+    } finally {
+      $('b_intro').disabled = false;
+    }
   };
 
   // ---- Screen 2: Calibration ----
@@ -428,6 +433,8 @@
   }
 
   async function startPart1(){
+    if ($('b_instr1').disabled) return;
+    $('b_instr1').disabled = true;
     const main = D1.conditions.map(c => Object.assign({ is_catch: false, practice: false }, c));
     const catches = D1.catch.map(c => Object.assign({ is_catch: true, practice: false }, c));
     assignBalancedStarts(main);     // EXACTLY 15 above, 15 below!
@@ -601,7 +608,7 @@
       $('p1_backup_row').style.display = 'none';
     } else {
       box.className = 'status-err';
-      box.textContent = 'Error: could not save your Part 1 responses to the server. A .json backup has been downloaded automatically — please email it to Abhishek.Basu@mbzuai.ac.ae (or click Retry / Download below).';
+      box.textContent = 'Error: could not save your Part 1 responses to the server. A .json backup has been downloaded automatically; please email it to Abhishek.Basu@mbzuai.ac.ae (or click Retry / Download below).';
       $('p1_backup_row').style.display = 'flex';
       downloadJson(p1Data, 'survey_v4_part1_' + PARTICIPANT_ID);
     }
@@ -609,10 +616,12 @@
   }
 
   $('b_demo').onclick = async () => {
+    if ($('b_demo').disabled) return;
     const dev = document.querySelector('input[name="q_device"]:checked');
     const vis = document.querySelector('input[name="q_vision"]:checked');
     if (!dev || !vis) { $('demo_err').style.display = 'block'; return; }
     $('demo_err').style.display = 'none';
+    $('b_demo').disabled = true;
     p1Data.demographics = {
       device_type: dev.value,
       normal_or_corrected_vision: vis.value,
@@ -623,7 +632,16 @@
     p1Data.catch_summary = { n_catch: catchTrials.length, n_failed: nFail, flagged: nFail >= D1.catch_flag_min_fails };
     p1Data.meta.finished = new Date().toISOString();
     showPanel('p_p2_intro');
-    await savePart1();
+    // Disable Part 2 / Stop buttons until Part 1 save resolves so p1Saved never races with showFinalScreen()!
+    $('b_start_p2').disabled = true;
+    $('b_skip_p2').disabled = true;
+    try {
+      await savePart1();
+    } finally {
+      $('b_start_p2').disabled = false;
+      $('b_skip_p2').disabled = false;
+      $('b_demo').disabled = false;
+    }
   };
 
   $('b_retry_p1').onclick = savePart1;
@@ -635,6 +653,9 @@
   $('b_break2').onclick = () => { showPanel(null); $('stage2').classList.add('on'); nextTrial2(); };
 
   async function startPart2(){
+    if (p2Started || $('b_start_p2').disabled) return;
+    $('b_start_p2').disabled = true;
+    $('b_skip_p2').disabled = true;
     p2Started = true;
     const main = D2.trials.map(t => Object.assign({}, t));
     const catches = D2.catch.map(t => Object.assign({}, t));
@@ -791,10 +812,10 @@
     const b1 = $('final_p1_status');
     if (p1Saved) {
       b1.className = 'status-ok';
-      b1.textContent = 'Responses saved — Part 1 confirmed by server under study ID ' + PARTICIPANT_ID + ' (a .json backup copy also downloads automatically).';
+      b1.textContent = 'Responses saved: Part 1 confirmed by server under study ID ' + PARTICIPANT_ID + ' (a .json backup copy also downloads automatically).';
     } else {
       b1.className = 'status-err';
-      b1.textContent = 'Part 1 could not be saved to the server. A .json backup has been downloaded — please email it to Abhishek.Basu@mbzuai.ac.ae.';
+      b1.textContent = 'Part 1 could not be saved to the server. A .json backup has been downloaded; please email it to Abhishek.Basu@mbzuai.ac.ae.';
     }
     renderScorecard();
     if (autoBackupNow) triggerFinalBackup();
@@ -839,7 +860,7 @@
     let p2Html = '';
     if (p2Data && p2Data.trials.length) {
       const m2 = p2Data.trials.filter(t => !t.is_practice && !t.is_catch);
-      const acc = arr => arr.length ? Math.round(100 * arr.filter(t => t.correct).length / arr.length) + '%' : '—';
+      const acc = arr => arr.length ? Math.round(100 * arr.filter(t => t.correct).length / arr.length) + '%' : 'N/A';
       const camATop = m2.filter(t => t.camera === 'camA_nadir' && t.eff_image_light === 'top');
       const camABot = m2.filter(t => t.camera === 'camA_nadir' && t.eff_image_light === 'bottom');
       const camBAll = m2.filter(t => t.camera === 'camB_oblique');
