@@ -1,6 +1,6 @@
 {
   "part1": {
-    "version": "cycles-size-task-v4",
+    "version": "cycles-size-task-v4.1",
     "canvas": 768,
     "R_GT": 1.9016,
     "z_near_m": 3.3872,
@@ -789,7 +789,7 @@
     ]
   },
   "part2": {
-    "version": "exp4-relief-part2-v4",
+    "version": "exp4-relief-part2-v4.1",
     "n_main": 24,
     "n_catch": 2,
     "n_practice": 2,
